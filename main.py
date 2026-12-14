@@ -1,19 +1,18 @@
 import os
 
-EXCUSE = (
-    "Sorry I'm late \u2014 I put my phone on charge, "
-    "myself on snooze, and only one of us reached 100%."
+ENTRY = (
+    "Sorry I'm late: Google Maps said 12 minutes, Mom said eat first, "
+    "and the rice cooker said 18 \u2014 I obeyed the one that feeds me."
 )
 
 
 def main():
-    # The phone made it to full; its owner is the punchline.
-    folder = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(folder, exist_ok=True)
-    target = os.path.join(folder, "entry.txt")
+    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(output_dir, exist_ok=True)
+    target = os.path.join(output_dir, "entry.txt")
     with open(target, "w", encoding="utf-8") as handle:
-        handle.write(EXCUSE + "\n")
-    print(EXCUSE)
+        handle.write(ENTRY + "\n")
+    print(ENTRY)
 
 
 if __name__ == "__main__":
